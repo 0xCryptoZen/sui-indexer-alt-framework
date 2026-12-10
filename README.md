@@ -20,13 +20,13 @@ into its own repository, we can:
 
 ## Pinned upstream rev
 
-`782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23` (mainnet-v1.80.1)
+`f396059cfb6f6515a7c11bba22166d1fe233f28b` (mainnet-v1.85.3)
 
 The framework source is synchronized with this release and retains the Cetus
-streaming header/TLS patches. New pipeline configuration fields use serde
-defaults so existing deployment YAML stays compatible. Sui and SDK dependencies
-are aligned with this release to decode
-`TransactionExpiration::Validity` (introduced on mainnet in v1.79).
+streaming header/TLS patches. Pipeline configuration structs use serde defaults
+so existing deployment YAML stays compatible. Sui and SDK dependencies are
+aligned with this release to decode MLDSA65 (post-quantum) user signatures,
+which first appeared on mainnet around checkpoint 353881972.
 
 The `Cargo.toml` in this repo pins every sister Sui crate to that exact rev.
 

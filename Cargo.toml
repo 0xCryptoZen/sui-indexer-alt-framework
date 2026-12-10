@@ -1,14 +1,14 @@
 [package]
 name = "sui-indexer-alt-framework"
-version = "1.80.1"
+version = "1.85.3"
 authors = ["Mysten Labs <build@mystenlabs.com>", "Cetus <opensource@cetus.zone>"]
 license = "Apache-2.0"
 edition = "2024"
-description = "Single-crate fork of MystenLabs/sui sui-indexer-alt-framework, pinned to mainnet-v1.80.1 (rev 782577ca). Tracks upstream; carries Cetus patches on top."
+description = "Single-crate fork of MystenLabs/sui sui-indexer-alt-framework, pinned to mainnet-v1.85.3 (rev f396059c). Tracks upstream; carries Cetus patches on top."
 repository = "https://github.com/cetus-org/sui-indexer-alt-framework"
 publish = false
 
-# Pinned to MystenLabs/sui rev: 782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23 (mainnet-v1.80.1)
+# Pinned to MystenLabs/sui rev: f396059cfb6f6515a7c11bba22166d1fe233f28b (mainnet-v1.85.3)
 # Sister crates (sui-types, sui-rpc, sui-rpc-api, sui-indexer-alt-framework-store-traits,
 # sui-indexer-alt-metrics, sui-storage, sui-field-count, sui-futures) are pulled directly
 # from upstream MystenLabs/sui at the same rev — they are NOT vendored into this fork.
@@ -60,8 +60,8 @@ serde = { version = "1.0.144", features = ["derive", "rc"] }
 serde_json = { version = "1.0.95", features = ["preserve_order"] }
 tempfile = "3.20.0"
 thiserror = "1.0.40"
-tokio = { version = "=1.52.1", features = ["full"] }
-tokio-stream = { version = "0.1.14", features = ["sync", "net"] }
+tokio = { version = "=1.54.1", features = ["full"] }
+tokio-stream = { version = "0.1.14", features = ["sync", "net", "time"] }
 tonic = { version = "0.14.6", features = ["zstd", "transport", "tls-ring", "tls-webpki-roots"] }
 tracing = "0.1.37"
 tracing-subscriber = { version = "0.3.22", default-features = false, features = [
@@ -78,29 +78,30 @@ url = "2.3.1"
 zstd = "0.13.2"
 
 # Sister Sui crates — pulled from upstream at the same rev (NOT vendored).
-sui-field-count = { git = "https://github.com/MystenLabs/sui", rev = "782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23" }
-sui-futures = { git = "https://github.com/MystenLabs/sui", rev = "782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23" }
-sui-indexer-alt-framework-store-traits = { git = "https://github.com/MystenLabs/sui", rev = "782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23" }
-sui-indexer-alt-metrics = { git = "https://github.com/MystenLabs/sui", rev = "782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23" }
-sui-types = { git = "https://github.com/MystenLabs/sui", rev = "782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23" }
+sui-field-count = { git = "https://github.com/MystenLabs/sui", rev = "f396059cfb6f6515a7c11bba22166d1fe233f28b" }
+sui-futures = { git = "https://github.com/MystenLabs/sui", rev = "f396059cfb6f6515a7c11bba22166d1fe233f28b" }
+sui-indexer-alt-framework-store-traits = { git = "https://github.com/MystenLabs/sui", rev = "f396059cfb6f6515a7c11bba22166d1fe233f28b" }
+sui-indexer-alt-metrics = { git = "https://github.com/MystenLabs/sui", rev = "f396059cfb6f6515a7c11bba22166d1fe233f28b" }
+sui-types = { git = "https://github.com/MystenLabs/sui", rev = "f396059cfb6f6515a7c11bba22166d1fe233f28b" }
 
 # core-types from sui-rust-sdk — the rev matches what upstream sui workspace pins.
-sui-rpc = { git = "https://github.com/MystenLabs/sui-rust-sdk.git", rev = "618b6c8484a2394f73d9b5e21cce0ac228b2cf31", features = ["unstable"] }
+sui-rpc = { git = "https://github.com/MystenLabs/sui-rust-sdk.git", rev = "ac210c6e45dd687d25afb56d3c9ce0eead24a15d", features = ["unstable"] }
 
 # Cluster / postgres-only optional deps. We do NOT enable the `cluster` feature
 # by default in this fork (chainflow-indexer disables default features), so the
 # `sui-pg-db` dep remains optional.
-sui-pg-db = { git = "https://github.com/MystenLabs/sui", rev = "782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23", optional = true }
+sui-pg-db = { git = "https://github.com/MystenLabs/sui", rev = "f396059cfb6f6515a7c11bba22166d1fe233f28b", optional = true }
 
 [dev-dependencies]
-telemetry-subscribers = { git = "https://github.com/MystenLabs/sui", rev = "782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23" }
+telemetry-subscribers = { git = "https://github.com/MystenLabs/sui", rev = "f396059cfb6f6515a7c11bba22166d1fe233f28b" }
 wiremock = "0.6"
 dashmap = "5.5.3"
-sui-indexer-alt-framework-store-traits = { git = "https://github.com/MystenLabs/sui", rev = "782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23", features = ["testing"] }
-sui-synthetic-ingestion = { git = "https://github.com/MystenLabs/sui", rev = "782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23" }
-sui-pg-db = { git = "https://github.com/MystenLabs/sui", rev = "782577ca40c9ef0b3f400ade8bc2cc2dcd0e2b23" }
+sui-indexer-alt-framework-store-traits = { git = "https://github.com/MystenLabs/sui", rev = "f396059cfb6f6515a7c11bba22166d1fe233f28b", features = ["testing"] }
+sui-synthetic-ingestion = { git = "https://github.com/MystenLabs/sui", rev = "f396059cfb6f6515a7c11bba22166d1fe233f28b" }
+sui-indexer-alt-object-store = { git = "https://github.com/MystenLabs/sui", rev = "f396059cfb6f6515a7c11bba22166d1fe233f28b" }
+sui-pg-db = { git = "https://github.com/MystenLabs/sui", rev = "f396059cfb6f6515a7c11bba22166d1fe233f28b" }
 
 [features]
 default = []
 cluster = ["dep:tracing-subscriber", "postgres"]
-postgres = ["dep:sui-pg-db", "dep:diesel", "dep:diesel-async", "dep:diesel_migrations"]
+postgres = ["dep:sui-pg-db", "sui-indexer-alt-metrics/postgres", "dep:diesel", "dep:diesel-async", "dep:diesel_migrations"]
